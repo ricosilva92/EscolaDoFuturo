@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Escola do Futuro – Leiria | Apresentação Oficial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <style>
+    :root {
+      --azul: #1A3A5F;
+      --cinza: #F0F0F0;
+      --branco: #FFFFFF;
+      --lima: #C5E86C;
+      --texto: #0e243d;
+      --azul-claro: #2c567f;
+      --azul-escuro: #0a1929;
+    }
+    body {
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+      color: var(--texto);
+      scroll-behavior: smooth;
+    }
+    .display-font {
+      font-family: 'Playfair Display', serif;
+    }
+    .bg-overlay {
+      position: relative;
+    }
+    .bg-overlay::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(10,25,41,0.9) 0%, rgba(26,58,95,0.8) 100%);
+      z-index: 0;
+    }
+    .bg-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-size: cover;
+      background-position: center;
+      z-index: -1;
+    }
+    .text-shadow {
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    .nav-blur {
+      backdrop-filter: saturate(1.8) blur(12px);
+      background-color: rgba(255,255,255,0.95);
+    }
+    .pizza-chart {
+      width: 220px;
+      height: 220px;
+    }
+    .target-offset:target::before {
+      content: "";
+      display: block;
+      height: 80px;
+      margin-top: -80px;
+    }
+    .transition-all {
+      transition: all 0.3s ease;
+    }
+    .hover-lift {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--azul), var(--azul-claro));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .card-gradient {
+      background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+      backdrop-filter: blur(10px);
+    }
+    .section-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--lima), transparent);
+      width: 60%;
+      margin: 0 auto;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.8s ease forwards;
+    }
+    .timeline-dot {
+      position: relative;
+    }
+    .timeline-dot::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: var(--lima);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+    }
+    .timeline-dot::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background-color: var(--azul);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+    }
+    .high-contrast-text {
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.7);
+    }
+    .card-text {
+      color: #333333;
+    }
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background-color: var(--lima);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover {
+      color: var(--lima);
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    .cta-button {
+      background-color: var(--azul);
+      color: white;
+      transition: all 0.3s ease;
+    }
+    .cta-button:hover {
+      background-color: var(--lima);
+      color: var(--azul);
+    }
+    .timeline-year {
+      color: white;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body class="bg-white">
+  <!-- Navigation -->
+  <nav class="fixed w-full nav-blur border-b border-gray-100 z-50 shadow-sm">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center" width="300px">
+      <a href="#" class="flex items-center">
+  <img src="assets/img/horizontal.png" alt="Escola do Futuro" class="h-20 w-auto mr-3" >
+</a>
+      <div class="hidden md:flex space-x-8 items-center">
+        <a href="#desafio" class="nav-link text-sm font-semibold text-gray-700">Desafio</a>
+        <a href="#visao" class="nav-link text-sm font-semibold text-gray-700">Visão</a>
+        <a href="#modelo" class="nav-link text-sm font-semibold text-gray-700">Modelo</a>
+        <a href="#orcamento" class="nav-link text-sm font-semibold text-gray-700">Orçamento</a>
+        <a href="#contacto" class="cta-button px-5 py-2.5 rounded-lg font-bold text-sm shadow-md hover:shadow-lg">
+          Contactar
+        </a>
+      </div>
+      <button class="md:hidden text-azul">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="min-h-screen flex items-center justify-center bg-overlay target-offset pt-20">
+    <div class="bg-image" style="background-image: url('https://images.unsplash.com/photo-1552581234-26160f608093?q=80&w=1600&auto=format&fit=crop');"></div>
+    <div class="container mx-auto px-6 relative z-10 high-contrast-text">
+      <div class="max-w-3xl fade-in">
+        <span class="inline-block bg-lima text-azul px-4 py-1.5 rounded-full font-bold text-sm mb-6 shadow-lg">PROJETO-PILOTO</span>
+        <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-6 text-shadow display-font">
+          Escola do <span class="text-lima text-shadow">Futuro</span>
+          <br>
+          <span class="text-3xl md:text-4xl font-light">Leiria</span>
+        </h1>
+        <p class="text-xl md:text-2xl font-light mb-10 text-shadow">
+          Transformar Leiria numa referência nacional em educação do século XXI
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#desafio" class="inline-block border-2 border-lima text-white px-8 py-4 rounded-xl font-bold hover:bg-lima hover:text-azul transition-all shadow-lg hover:shadow-xl">
+            Ver proposta completa
+          </a>
+          <div class="bg-white bg-opacity-20 backdrop-blur-sm px-6 py-4 rounded-xl">
+            <p class="text-sm">Ano 0: <span class="font-bold">2025/26</span> · Implementação: <span class="font-bold">2026/27</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="absolute bottom-10 left-0 right-0 flex justify-center animate-bounce">
+        <a href="#desafio" class="text-white">
+          <i class="fas fa-chevron-down text-2xl"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Desafio Section -->
+  <section id="desafio" class="py-24 target-offset bg-gray-50">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-extrabold mb-4 display-font">O Desafio</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div>
+          <blockquote class="text-2xl md:text-3xl font-bold text-azul mb-10 display-font border-l-4 border-lima pl-6 py-2">
+            "Os alunos de hoje estudam para o mundo de ontem."
+          </blockquote>
+          <ul class="space-y-6">
+            <li class="flex items-start hover-lift p-4 rounded-lg">
+              <div class="flex-shrink-0 w-12 h-12 rounded-full bg-azul flex items-center justify-center text-white mr-4">
+                <i class="fas fa-times-circle"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg mb-1 card-text">Falta de competências práticas</h3>
+                <p class="card-text">Finanças, empreendedorismo, pensamento crítico</p>
+              </div>
+            </li>
+            <li class="flex items-start hover-lift p-4 rounded-lg">
+              <div class="flex-shrink-0 w-12 h-12 rounded-full bg-azul flex items-center justify-center text-white mr-4">
+                <i class="fas fa-hourglass-half"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg mb-1 card-text">Ensino uniforme</h3>
+                <p class="card-text">Desperdício de potencial individual</p>
+              </div>
+            </li>
+            <li class="flex items-start hover-lift p-4 rounded-lg">
+              <div class="flex-shrink-0 w-12 h-12 rounded-full bg-azul flex items-center justify-center text-white mr-4">
+                <i class="fas fa-lightbulb"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg mb-1 card-text">Integração tecnológica urgente</h3>
+                <p class="card-text">IA e novas ferramentas digitais no ensino</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="bg-white p-10 rounded-2xl border border-gray-200 shadow-lg hover-lift">
+          <div class="flex items-center mb-6">
+            <div class="w-16 h-16 rounded-full bg-lima flex items-center justify-center text-azul mr-4">
+              <i class="fas fa-chart-line text-2xl"></i>
+            </div>
+            <h3 class="font-bold text-2xl card-text">Tendências educacionais</h3>
+          </div>
+          <p class="text-lg mb-6 card-text">Automação, novas profissões digitais e literacia tecnológica desde cedo.</p>
+          <div class="bg-azul text-white p-5 rounded-xl">
+            <p class="font-bold text-lg">Objetivo: alinhar escola–mercado–comunidade em Leiria.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visão Section -->
+  <section id="visao" class="py-24 bg-overlay target-offset">
+    <div class="bg-image" style="background-image: url('https://images.unsplash.com/photo-1533142266415-ac591a4c3a00?q=80&w=1600&auto=format&fit=crop');"></div>
+    <div class="container mx-auto px-6 relative z-10">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-extrabold mb-4 display-font high-contrast-text">A Nossa Visão</h2>
+        <div class="section-divider"></div>
+      </div>
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-16 text-center high-contrast-text max-w-4xl mx-auto">
+        Transformar Leiria numa cidade pioneira em educação inovadora
+      </h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card-gradient p-8 rounded-2xl border border-white border-opacity-30 text-center hover-lift">
+          <div class="w-24 h-24 bg-azul bg-opacity-90 rounded-full flex items-center justify-center mx-auto mb-6 text-lima text-4xl shadow-lg">
+            <i class="fas fa-brain"></i>
+          </div>
+          <h3 class="font-bold text-xl mb-3 card-text">Aprendizagem personalizada com IA</h3>
+          <p class="card-text">Adaptação do ensino ao ritmo e estilo de cada aluno</p>
+        </div>
+        <div class="card-gradient p-8 rounded-2xl border border-white border-opacity-30 text-center hover-lift">
+          <div class="w-24 h-24 bg-azul bg-opacity-90 rounded-full flex items-center justify-center mx-auto mb-6 text-lima text-4xl shadow-lg">
+            <i class="fas fa-globe"></i>
+          </div>
+          <h3 class="font-bold text-xl mb-3 card-text">Projetos reais e competências de vida</h3>
+          <p class="card-text">Preparação para desafios do mundo real</p>
+        </div>
+        <div class="card-gradient p-8 rounded-2xl border border-white border-opacity-30 text-center hover-lift">
+          <div class="w-24 h-24 bg-azul bg-opacity-90 rounded-full flex items-center justify-center mx-auto mb-6 text-lima text-4xl shadow-lg">
+            <i class="fas fa-handshake"></i>
+          </div>
+          <h3 class="font-bold text-xl mb-3 card-text">Ligação escola–comunidade–empresas</h3>
+          <p class="card-text">Ecossistema educativo integrado</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modelo Section -->
+  <section id="modelo" class="py-24 target-offset">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-extrabold mb-4 display-font">Modelo Híbrido de Educação</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="max-w-4xl mx-auto">
+        <div class="bg-gray-50 rounded-2xl p-1 mb-8">
+        </div>
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-blue-50 p-8 rounded-2xl border-2 border-blue-200 hover-lift">
+            <div class="flex items-center mb-6">
+              <div class="w-16 h-16 rounded-full bg-azul flex items-center justify-center text-white mr-4">
+                <i class="fas fa-sun text-2xl"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-azul">Manhãs</h3>
+            </div>
+            <ul class="space-y-5">
+              <li class="flex items-start">
+                <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-200 flex items-center justify-center text-azul mr-4">
+                  <i class="fas fa-tablet-alt"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold card-text">Estudo adaptativo em plataforma com IA</h4>
+                  <p class="text-gray-600">Conteúdos personalizados para cada aluno</p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-200 flex items-center justify-center text-azul mr-4">
+                  <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold card-text">Professores mentores</h4>
+                  <p class="text-gray-600">Orientação personalizada e acompanhamento</p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-200 flex items-center justify-center text-azul mr-4">
+                  <i class="fas fa-tachometer-alt"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold card-text">Ritmo individualizado</h4>
+                  <p class="text-gray-600">Respeito pelo tempo de aprendizagem de cada um</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="bg-lime-50 p-8 rounded-2xl border-2 border-lime-200 hover-lift">
+            <div class="flex items-center mb-6">
+              <div class="w-16 h-16 rounded-full bg-lima flex items-center justify-center text-azul mr-4">
+                <i class="fas fa-cloud-sun text-2xl"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-azul">Tardes</h3>
+            </div>
+            <ul class="space-y-5">
+              <li class="flex items-start">
+                <div class="flex-shrink-0 w-10 h-10 rounded-full bg-lime-200 flex items-center justify-center text-azul mr-4">
+                  <i class="fas fa-rocket"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold card-text">Projetos multidisciplinares</h4>
+                  <p class="text-gray-600">Aplicação prática dos conhecimentos</p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="flex-shrink-0 w-10 h-10 rounded-full bg-lime-200 flex items-center justify-center text-azul mr-4">
+                  <i class="fas fa-briefcase"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold card-text">Empreendedorismo</h4>
+                  <p class="text-gray-600">Desenvolvimento de ideias e projetos</p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div class="flex-shrink-0 w-10 h-10 rounded-full bg-lime-200 flex items-center justify-center text-azul mr-4">
+                  <i class="fas fa-laptop-code"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold card-text">Literacia digital</h4>
+                  <p class="text-gray-600">Competências tecnológicas essenciais</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Casos Section -->
+  <section id="casos" class="py-24 bg-cinza target-offset">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-extrabold mb-4 display-font">Inspiração Global</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-2xl border border-gray-200 text-center hover-lift">
+          <div class="w-28 h-28 rounded-full border-4 border-lima bg-white flex items-center justify-center mx-auto mb-6 text-azul font-bold text-2xl shadow-md">
+            Alpha
+          </div>
+          <a href="https://alpha.school/" target="_blank" rel="noopener noreferrer"><h3 class="font-bold text-xl mb-3 card-text">Alpha School (EUA)</h3></a>
+          <p class="text-gray-600 mb-4">IA + 2h/dia de estudo focado</p>
+          <div class="inline-block bg-blue-50 text-azul px-4 py-2 rounded-full text-sm font-semibold">
+            Ritmo individual
+          </div>
+        </div>
+        <div class="bg-white p-8 rounded-2xl border border-gray-200 text-center hover-lift">
+          <div class="w-28 h-28 rounded-full border-4 border-lima bg-white flex items-center justify-center mx-auto mb-6 text-azul font-bold text-2xl shadow-md">
+            Summit
+          </div>
+          <a href="https://summitlearningcharter.org/" target="_blank" rel="noopener noreferrer"><h3 class="font-bold text-xl mb-3 card-text">Summit Learning (EUA)</h3></a>
+          <p class="text-gray-600 mb-4">Mentoria semanal + projetos</p>
+          <div class="inline-block bg-blue-50 text-azul px-4 py-2 rounded-full text-sm font-semibold">
+            Autonomia do aluno
+          </div>
+        </div>
+        <div class="bg-white p-8 rounded-2xl border border-gray-200 text-center hover-lift">
+          <div class="w-28 h-28 rounded-full border-4 border-lima bg-white flex items-center justify-center mx-auto mb-6 text-azul font-bold text-2xl shadow-md">
+            FI
+          </div>
+          <a href="https://www.ccefinland.org/aienabledschools?srsltid=AfmBOopXrDkZwGx9ZJM9KYv-M6EdYMSq4sdsu-Gyl62MpVWz5DuD0hEM" target="_blank" rel="noopener noreferrer"><h3 class="font-bold text-xl mb-3 card-text">Finlândia</h3></a>
+          <p class="text-gray-600 mb-4">Projetos interdisciplinares</p>
+          <div class="inline-block bg-blue-50 text-azul px-4 py-2 rounded-full text-sm font-semibold">
+            IA na escola pública
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leiria Section -->
+  <section id="leiria" class="py-24 bg-overlay target-offset">
+    <div class="bg-image" style="background-image: url('https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=1600&auto=format&fit=crop');"></div>
+    <div class="container mx-auto px-6 relative z-10">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-extrabold mb-4 display-font high-contrast-text">Por que Leiria?</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="max-w-4xl mx-auto">
+        <ul class="space-y-6">
+          <li class="flex items-start bg-white bg-opacity-20 backdrop-blur-sm p-6 rounded-xl hover-lift">
+            <div class="flex-shrink-0 w-16 h-16 rounded-full bg-lima text-azul flex items-center justify-center text-2xl mr-6">
+              <i class="fas fa-landmark"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-xl mb-2 high-contrast-text">Liderança política aberta à inovação</h3>
+              <p class="high-contrast-text">Gonçalo Lopes, Anabela Graça e equipa comprometida com o futuro</p>
+            </div>
+          </li>
+          <li class="flex items-start bg-white bg-opacity-20 backdrop-blur-sm p-6 rounded-xl hover-lift">
+            <div class="flex-shrink-0 w-16 h-16 rounded-full bg-lima text-azul flex items-center justify-center text-2xl mr-6">
+              <i class="fas fa-university"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-xl mb-2 high-contrast-text">Politécnico de Leiria como parceiro</h3>
+              <p class="high-contrast-text">Excelência científica e formativa para apoiar o projeto</p>
+            </div>
+          </li>
+          <li class="flex items-start bg-white bg-opacity-20 backdrop-blur-sm p-6 rounded-xl hover-lift">
+            <div class="flex-shrink-0 w-16 h-16 rounded-full bg-lima text-azul flex items-center justify-center text-2xl mr-6">
+              <i class="fas fa-rocket"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-xl mb-2 high-contrast-text">Ecossistema de inovação</h3>
+              <p class="high-contrast-text">Startup Leiria, NERLEI e projetos sociais já estabelecidos</p>
+            </div>
+          </li>
+          <li class="flex items-start bg-white bg-opacity-20 backdrop-blur-sm p-6 rounded-xl hover-lift">
+            <div class="flex-shrink-0 w-16 h-16 rounded-full bg-lima text-azul flex items-center justify-center text-2xl mr-6">
+              <i class="fas fa-network-wired"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-xl mb-2 high-contrast-text">Infraestrutura tecnológica reforçada</h3>
+              <p class="high-contrast-text">Base sólida para implementação de soluções digitais avançadas</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section id="timeline" class="py-24 bg-gray-50 target-offset">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-extrabold mb-4 display-font">Cronograma de Implementação</h2>
+        <div class="section-divider"></div>
+      </div>
+      
+      <div class="max-w-4xl mx-auto">
+        <div class="relative">
+          <!-- Vertical line -->
+          <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-lima"></div>
+          
+          <!-- Ano 0 -->
+          <div class="mb-16 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:text-right pr-8 pb-8">
+              <div class="inline-block bg-azul text-black px-6 py-3 rounded-xl font-bold text-xl shadow-lg timeline-year">
+                Ano 0: 2025/26
+              </div>
+              <h3 class="text-2xl font-bold mt-4 mb-2 text-azul">Fase de Preparação</h3>
+              <p class="text-gray-600">Planeamento estruturado e formação de equipas</p>
+            </div>
+            <div class="timeline-dot w-8 h-8 bg-white rounded-full border-4 border-lima z-10"></div>
+            <div class="md:w-1/2 pl-8 pt-8">
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                  <h4 class="font-bold text-lima mb-1 text-azul">Equipa & Protocolo</h4>
+                  <p class="text-sm text-gray-600">Núcleo e acordos institucionais</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                  <h4 class="font-bold text-lima mb-1 text-azul">Escola Piloto</h4>
+                  <p class="text-sm text-gray-600">Seleção de professores e turma</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                  <h4 class="font-bold text-lima mb-1 text-azul">Plataforma</h4>
+                  <p class="text-sm text-gray-600">Desenvolvimento de conteúdos</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                  <h4 class="font-bold text-lima mb-1 text-azul">Formação</h4>
+                  <p class="text-sm text-gray-600">Capacitação docente e pais</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Ano 1 -->
+          <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:text-right pr-8 pb-8 order-2 md:order-1">
+              <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-lg">
+                <p class="mb-4">
+                  <span class="inline-block bg-lima text-azul px-3 py-1 rounded-full font-bold text-xs">Turma piloto</span>
+                  <span class="font-bold ml-2 text-lg text-azul">20 alunos (7º ano)</span>
+                </p>
+                <ul class="space-y-3">
+                  <li class="flex items-start">
+                    <span class="text-lima mr-2">•</span>
+                    <span class="text-azul">Manhã: Aprendizagem personalizada (IA + mentoria)</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-lima mr-2">•</span>
+                    <span class="text-azul">Tarde: Projetos comunitários e multidisciplinares</span>
+                  </li>
+                </ul>
+                <div class="mt-4 text-sm text-gray-600">
+                  <i class="fas fa-bullhorn mr-2"></i> Evento de lançamento com cobertura mediática
+                </div>
+              </div>
+            </div>
+            <div class="timeline-dot w-8 h-8 bg-white rounded-full border-4 border-lima z-10 order-1 md:order-2"></div>
+            <div class="md:w-1/2 pl-8 pt-8 order-3">
+              <div class="inline-block bg-lima text-black px-6 py-3 rounded-xl font-bold text-xl shadow-lg timeline-year">
+                Ano 1: 2026/27
+              </div>
+              <h3 class="text-2xl font-bold mt-4 mb-2 text-azul">Fase de Implementação</h3>
+              <p class="text-gray-600">Lançamento do projeto-piloto na escola selecionada</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Orçamento Section -->
+  <section id="orcamento" class="py-24 target-offset">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-extrabold mb-4 display-font">Orçamento e Financiamento</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="flex flex-col md:flex-row items-center justify-center gap-12">
+        <div class="relative">
+          <svg viewBox="0 0 42 42" class="pizza-chart" aria-label="Gráfico de orçamento">
+            <circle r="15.915" cx="21" cy="21" fill="transparent" stroke="#e0e7ef" stroke-width="10"></circle>
+            <circle r="15.915" cx="21" cy="21" fill="transparent" stroke="#1A3A5F" stroke-width="10" stroke-dasharray="40 60" stroke-dashoffset="25"></circle>
+            <circle r="15.915" cx="21" cy="21" fill="transparent" stroke="#C5E86C" stroke-width="10" stroke-dasharray="20 80" stroke-dashoffset="-15"></circle>
+            <circle r="15.915" cx="21" cy="21" fill="transparent" stroke="#9aa8b6" stroke-width="10" stroke-dasharray="20 80" stroke-dashoffset="-35"></circle>
+            <circle r="15.915" cx="21" cy="21" fill="transparent" stroke="#2c567f" stroke-width="10" stroke-dasharray="20 80" stroke-dashoffset="-55"></circle>
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="text-center">
+              <div class="text-3xl font-bold text-azul">100%</div>
+              <div class="text-sm text-gray-600">Investimento</div>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-5 max-w-md">
+          <div class="flex items-center bg-blue-50 p-4 rounded-xl">
+            <span class="w-6 h-6 bg-azul rounded mr-4"></span>
+            <div>
+              <div class="font-bold card-text">40% Tecnologias & tablets</div>
+              <div class="text-sm text-gray-600">~20–25 mil €</div>
+            </div>
+          </div>
+          <div class="flex items-center bg-lime-50 p-4 rounded-xl">
+            <span class="w-6 h-6 bg-lima rounded mr-4"></span>
+            <div>
+              <div class="font-bold card-text">20% Formação professores</div>
+              <div class="text-sm text-gray-600">~5 mil €</div>
+            </div>
+          </div>
+          <div class="flex items-center bg-gray-100 p-4 rounded-xl">
+            <span class="w-6 h-6 bg-gray-400 rounded mr-4"></span>
+            <div>
+              <div class="font-bold card-text">20% Infraestrutura física</div>
+              <div class="text-sm text-gray-600">~5–10 mil €</div>
+            </div>
+          </div>
+          <div class="flex items-center bg-blue-100 p-4 rounded-xl">
+            <span class="w-6 h-6 bg-blue-700 rounded mr-4"></span>
+            <div>
+              <div class="font-bold card-text">20% Projetos & mentoria</div>
+              <div class="text-sm text-gray-600">~5 mil €</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-16 max-w-4xl mx-auto bg-gray-50 p-8 rounded-2xl border border-gray-200">
+        <h3 class="text-2xl font-bold text-center mb-6 card-text">Fontes de Financiamento</h3>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-xl border border-gray-200 text-center hover-lift">
+            <div class="w-16 h-16 rounded-full bg-azul flex items-center justify-center mx-auto mb-4 text-white">
+              <i class="fas fa-university text-2xl"></i>
+            </div>
+            <h4 class="font-bold mb-2 card-text">Fundos Públicos</h4>
+            <p class="text-sm text-gray-600">Programas educativos nacionais e europeus</p>
+          </div>
+          <div class="bg-white p-6 rounded-xl border border-gray-200 text-center hover-lift">
+            <div class="w-16 h-16 rounded-full bg-lima flex items-center justify-center mx-auto mb-4 text-azul">
+              <i class="fas fa-handshake text-2xl"></i>
+            </div>
+            <h4 class="font-bold mb-2 card-text">Parcerias Privadas</h4>
+            <p class="text-sm text-gray-600">Empresas locais e instituições</p>
+          </div>
+          <div class="bg-white p-6 rounded-xl border border-gray-200 text-center hover-lift">
+            <div class="w-16 h-16 rounded-full bg-azul-claro flex items-center justify-center mx-auto mb-4 text-white">
+              <i class="fas fa-coins text-2xl"></i>
+            </div>
+            <h4 class="font-bold mb-2 card-text">Orçamento Municipal</h4>
+            <p class="text-sm text-gray-600">Investimento estratégico da Câmara</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Riscos Section -->
+  <section id="riscos" class="py-24 bg-cinza target-offset">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-extrabold mb-4 display-font">Gestão de Riscos e Mitigações</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-2xl border border-gray-200 hover-lift">
+          <div class="inline-block bg-lima text-azul px-4 py-2 rounded-lg font-bold mb-4">Tecnologia</div>
+          <div class="flex items-start mb-4">
+            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-azul mr-4 flex-shrink-0">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h4 class="font-bold text-xl card-text">Ambiente controlado</h4>
+          </div>
+          <p class="card-text">Planos B offline e testes prévios para garantir continuidade pedagógica</p>
+        </div>
+        <div class="bg-white p-8 rounded-2xl border border-gray-200 hover-lift">
+          <div class="inline-block bg-lima text-azul px-4 py-2 rounded-lg font-bold mb-4">Professores & Pais</div>
+          <div class="flex items-start mb-4">
+            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-azul mr-4 flex-shrink-0">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h4 class="font-bold text-xl card-text">Formação contínua</h4>
+          </div>
+          <p class="card-text">Comunicação transparente e apoio permanente durante todo o processo</p>
+        </div>
+        <div class="bg-white p-8 rounded-2xl border border-gray-200 hover-lift">
+          <div class="inline-block bg-lima text-azul px-4 py-2 rounded-lg font-bold mb-4">Financeiro</div>
+          <div class="flex items-start mb-4">
+            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-azul mr-4 flex-shrink-0">
+              <i class="fas fa-chart-pie"></i>
+            </div>
+            <h4 class="font-bold text-xl card-text">Fontes diversificadas</h4>
+          </div>
+          <p class="card-text">Integração gradual no orçamento e busca de parcerias estratégicas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resultados Section -->
+  <section id="resultados" class="py-24 target-offset">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-extrabold mb-4 display-font">Resultados Esperados</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div class="bg-gradient-to-br from-blue-50 to-white p-8 rounded-2xl border border-blue-100 hover-lift">
+          <div class="flex items-start">
+            <div class="w-14 h-14 rounded-full bg-azul flex items-center justify-center text-white text-xl mr-5 flex-shrink-0">
+              <i class="fas fa-user-graduate"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-xl mb-2 card-text">Alunos motivados e preparados</h3>
+              <p class="card-text">Autonomia, pensamento crítico e competências para o século XXI</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-blue-50 to-white p-8 rounded-2xl border border-blue-100 hover-lift">
+          <div class="flex items-start">
+            <div class="w-14 h-14 rounded-full bg-azul flex items-center justify-center text-white text-xl mr-5 flex-shrink-0">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-xl mb-2 card-text">Melhoria de resultados</h3>
+              <p class="card-text">Redução de retenção escolar e aumento do sucesso académico</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-blue-50 to-white p-8 rounded-2xl border border-blue-100 hover-lift">
+          <div class="flex items-start">
+            <div class="w-14 h-14 rounded-full bg-azul flex items-center justify-center text-white text-xl mr-5 flex-shrink-0">
+              <i class="fas fa-trophy"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-xl mb-2 card-text">Referência nacional</h3>
+              <p class="card-text">Leiria como exemplo de inovação educativa em Portugal</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-blue-50 to-white p-8 rounded-2xl border border-blue-100 hover-lift">
+          <div class="flex items-start">
+            <div class="w-14 h-14 rounded-full bg-azul flex items-center justify-center text-white text-xl mr-5 flex-shrink-0">
+              <i class="fas fa-sync-alt"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-xl mb-2 card-text">Modelo replicável</h3>
+              <p class="card-text">Framework adaptável para implementação noutros municípios</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Passos Section -->
+  <section id="passos" class="py-24 bg-cinza target-offset">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-extrabold mb-4 display-font">Próximos Passos Imediatos</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="max-w-4xl mx-auto">
+        <div class="relative">
+          <!-- Steps line -->
+          <div class="hidden md:block absolute top-12 left-0 right-0 h-1 bg-lima"></div>
+          
+          <div class="grid md:grid-cols-3 gap-8 relative">
+            <!-- Step 1 -->
+            <div class="text-center">
+              <div class="relative z-10 w-24 h-24 rounded-full bg-white border-4 border-lima flex items-center justify-center mx-auto mb-6 shadow-lg">
+                <span class="text-3xl font-bold text-azul">1</span>
+              </div>
+              <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-md hover-lift h-full">
+                <div class="text-4xl text-azul mb-4">
+                  <i class="fas fa-handshake"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2 card-text">Apresentação à Câmara</h3>
+                <p class="text-gray-600">Reunião com decisores e parceiros estratégicos</p>
+              </div>
+            </div>
+            
+            <!-- Step 2 -->
+            <div class="text-center">
+              <div class="relative z-10 w-24 h-24 rounded-full bg-white border-4 border-lima flex items-center justify-center mx-auto mb-6 shadow-lg">
+                <span class="text-3xl font-bold text-azul">2</span>
+              </div>
+              <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-md hover-lift h-full">
+                <div class="text-4xl text-azul mb-4">
+                  <i class="fas fa-book-open"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2 card-text">Formação e planeamento</h3>
+                <p class="text-gray-600">Preparação detalhada para 2025/26</p>
+              </div>
+            </div>
+            
+            <!-- Step 3 -->
+            <div class="text-center">
+              <div class="relative z-10 w-24 h-24 rounded-full bg-white border-4 border-lima flex items-center justify-center mx-auto mb-6 shadow-lg">
+                <span class="text-3xl font-bold text-azul">3</span>
+              </div>
+              <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-md hover-lift h-full">
+                <div class="text-4xl text-azul mb-4">
+                  <i class="fas fa-rocket"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2 card-text">Lançamento piloto</h3>
+                <p class="text-gray-600">Implementação em setembro de 2026</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Encerramento Section -->
+  <section id="encerramento" class="min-h-[70vh] flex items-center justify-center bg-overlay text-white text-center target-offset">
+    <div class="bg-image" style="background-image: url('https://images.unsplash.com/photo-1517520287167-4bbf64a00d66?q=80&w=1600&auto=format&fit=crop');"></div>
+    <div class="container mx-auto px-6 relative z-10">
+      <div class="max-w-3xl mx-auto fade-in">
+        <h2 class="text-4xl md:text-5xl font-extrabold mb-10 text-shadow display-font high-contrast-text">
+          "Leiria pode liderar a educação do futuro — os nossos filhos merecem."
+        </h2>
+        <a href="#contacto" class="inline-block border-2 border-lima text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-lima hover:text-azul transition-all shadow-lg hover:shadow-xl">
+          Quero falar disto
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto Section -->
+  <section id="contacto" class="py-24 target-offset bg-gray-50">
+    <div class="container mx-auto px-6 text-center">
+      <h2 class="text-4xl font-extrabold mb-6 display-font">Falar sobre o piloto em Leiria</h2>
+      <p class="text-xl mb-12 max-w-2xl mx-auto text-gray-700">
+        Marca uma conversa curta para alinharmos a proposta e próximos passos.
+      </p>
+      
+      <div class="max-w-md mx-auto bg-white rounded-2xl shadow-lg overflow-hidden">
+        <div class="bg-azul p-8">
+          <div class="w-20 h-20 rounded-full bg-lima flex items-center justify-center mx-auto mb-6 text-azul">
+            <i class="fas fa-envelope text-3xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-azul mb-2">Contacto Direto</h3>
+          <p class="text-azul text-opacity-90">Estou disponível para apresentar o projeto</p>
+        </div>
+        <div class="p-8">
+          <a href="mailto:ricosilva92@pm.me" class="inline-block border-2 border-lima text-azul px-8 py-3 rounded-xl font-bold hover:bg-lima transition-all w-full">
+            Envie-me um Email!
+          </a>
+          <p class="mt-6 text-gray-600">
+            <a href="tel:914347040"><i class="fas fa-phone-alt mr-2"></i> Também disponível para reunião presencial</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-azul text-azul py-10">
+    <div class="container mx-auto px-6">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-6 md:mb-0"><a href="#"><img src="assets/img/vertical.png" alt="items-center" class="h-20 w-auto mr-3"></a>	
+        </div>
+        <div class="flex space-x-6">
+          <a href="https://www.linkedin.com/in/ricardoosilva/" class="text-azul hover:text-lima transition-all" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-linkedin text-xl"></i>
+          </a>
+        </div>
+      </div>
+      <div class="border-t border-blue-800 mt-8 pt-6 text-center text-sm opacity-70">
+        <p>&copy; 2025 Escola do Futuro Leiria. Todos os direitos reservados.</p>
+        <p>&copy; Design by <a href="https://rosilva.pt/" target="_blank" rel="noopener noreferrer"> ROSilva</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="fixed inset-0 bg-white z-50 hidden flex-col items-center justify-center">
+    <button class="absolute top-6 right-6 text-3xl text-azul">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="space-y-8 text-center">
+      <a href="#desafio" class="block text-2xl font-bold text-azul hover:text-lima transition-all">Desafio</a>
+      <a href="#visao" class="block text-2xl font-bold text-azul hover:text-lima transition-all">Visão</a>
+      <a href="#modelo" class="block text-2xl font-bold text-azul hover:text-lima transition-all">Modelo</a>
+      <a href="#orcamento" class="block text-2xl font-bold text-azul hover:text-lima transition-all">Orçamento</a>
+      <a href="#contacto" class="block text-2xl font-bold text-white bg-azul px-6 py-3 rounded-xl hover:bg-lima hover:text-azul transition-all">Contactar</a>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    document.querySelector('nav button').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    });
+    
+    document.querySelector('#mobileMenu button').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    });
+    
+    // Close mobile menu when clicking on links
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+    });
+    
+    // Smooth scrolling for all anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          window.scrollTo({
+            top: target.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // Add shadow to navbar on scroll
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 10) {
+        nav.classList.add('shadow-md');
+      } else {
+        nav.classList.remove('shadow-md');
+      }
+    });
+
+    // Fade in animation on scroll
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('section').forEach(section => {
+      observer.observe(section);
+    });
+  </script>
+</body>
+</html>
